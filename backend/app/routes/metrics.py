@@ -7,7 +7,7 @@ from app.services.analytics_service import *
 router = APIRouter()
 
 
-@router.get("/metrics")
+@router.get("/")
 def metrics(db: Session = Depends(get_db)):
 
     return {

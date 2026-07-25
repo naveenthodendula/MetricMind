@@ -1,21 +1,16 @@
 # Python
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Virtual Environment
 venv/
-.venv/
-
-# Environment Variables
+__pycache__/
+*.pyc
 .env
+
+# Node
+node_modules/
+.next/
 
 # VS Code
 .vscode/
 
-# Logs
-*.log
-
-# OS Files
-Thumbs.db
+# OS
 .DS_Store
+Thumbs.db
