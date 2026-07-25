@@ -164,15 +164,9 @@ Example Request:
 
 # 📷 Screenshots
 
-Add screenshots of:
-
-- Dashboard
-- KPI Cards
-- Sales by Region
-- Monthly Sales Trend
-- Sales by Category
-- Top Customers
-- AI Assistant
+<img width="1902" height="703" alt="chrome_6doGJZFw3l" src="https://github.com/user-attachments/assets/59c219ef-c6d7-43f3-a06b-13bdc019b11d" />
+<img width="1894" height="974" alt="Ap5pJ39Q7u" src="https://github.com/user-attachments/assets/0ad283f8-720c-44b2-9454-374c543c9651" />
+<img width="1885" height="808" alt="2ttqXNJCDg" src="https://github.com/user-attachments/assets/19c94776-bcc1-418f-bd78-f8809a5953dd" />
 
 ---
 
