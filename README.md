@@ -6,56 +6,59 @@ Built using **FastAPI**, **Next.js**, **MySQL**, and **SQLAlchemy**, the applica
 
 ---
 
-## 🚀 Features
+# 🚀 Features
 
-### 📈 Interactive Dashboard
+### 📈 Dashboard KPIs
 - Total Sales
 - Total Profit
 - Total Orders
 - Average Sales
 
-### 📊 Analytics
-- Sales by Region
-- Sales by Category
-- Monthly Sales Trend
+### 📊 Interactive Analytics
+- Sales by Region (Bar Chart)
+- Monthly Sales Trend (Line Chart)
+- Sales by Category (Pie Chart)
 - Top 10 Customers
 
 ### 🤖 AI Business Assistant
-Ask business questions such as:
+
+Ask questions like:
+
 - What are the total sales?
 - What is the total profit?
 - How many orders are there?
 - Who is the top customer?
 - Which region has the highest sales?
 - Which category has the highest sales?
-- Which month recorded the highest sales?
+- Which month has the highest sales?
 
-### 🛡️ Built-in Guardrails
-- Blocks SQL injection attempts
-- Prevents database modification requests
-- Allows only business analytics queries
+### 🔒 Built-in Guardrails
+
+The AI assistant blocks:
+- SQL queries
+- Database modification requests
+- Non-business analytics questions
 
 ---
 
 # 🛠️ Tech Stack
 
-### Frontend
+## Frontend
 - Next.js
 - React
 - Tailwind CSS
 - Recharts
 - Axios
 
-### Backend
+## Backend
 - FastAPI
 - SQLAlchemy
 - MySQL
 - Pydantic
 
-### AI
+## AI
 - LangChain
 - Rule-based Intent Detection
-- Prompt Engineering
 
 ---
 
@@ -67,11 +70,12 @@ MetricMind/
 ├── backend/
 │   ├── app/
 │   │   ├── ai/
-│   │   ├── database.py
-│   │   ├── models.py
 │   │   ├── routes/
 │   │   ├── services/
+│   │   ├── models.py
+│   │   ├── database.py
 │   │   └── main.py
+│   │
 │   └── requirements.txt
 │
 ├── frontend/
@@ -86,30 +90,9 @@ MetricMind/
 
 ---
 
-# 📊 Dashboard Modules
-
-## KPI Cards
-- Total Sales
-- Total Profit
-- Total Orders
-- Average Sales
-
-## Charts
-- Sales by Region (Bar Chart)
-- Monthly Sales Trend (Line Chart)
-- Sales by Category (Pie Chart)
-
-## Customer Analytics
-- Top 10 Customers by Sales
-
-## AI Assistant
-Supports natural language business queries with governed responses.
-
----
-
 # ⚙️ Installation
 
-## Clone the repository
+## Clone Repository
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/MetricMind.git
@@ -117,7 +100,7 @@ git clone https://github.com/YOUR_USERNAME/MetricMind.git
 
 ---
 
-## Backend Setup
+## Backend
 
 ```bash
 cd backend
@@ -129,10 +112,10 @@ venv\Scripts\activate
 
 pip install -r requirements.txt
 
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload
 ```
 
-Backend runs at:
+Backend:
 
 ```
 http://127.0.0.1:8000
@@ -140,7 +123,7 @@ http://127.0.0.1:8000
 
 ---
 
-## Frontend Setup
+## Frontend
 
 ```bash
 cd frontend
@@ -150,7 +133,7 @@ npm install
 npm run dev
 ```
 
-Frontend runs at:
+Frontend:
 
 ```
 http://localhost:3000
@@ -160,43 +143,16 @@ http://localhost:3000
 
 # 📡 API Endpoints
 
-## Metrics
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | `/metrics` | Dashboard KPIs |
+| GET | `/analytics/sales-by-region` | Sales by Region |
+| GET | `/analytics/sales-by-category` | Sales by Category |
+| GET | `/analytics/monthly-sales` | Monthly Sales Trend |
+| GET | `/analytics/top-customers` | Top 10 Customers |
+| POST | `/ask` | AI Business Assistant |
 
-```
-GET /metrics
-```
-
-## Sales by Region
-
-```
-GET /analytics/sales-by-region
-```
-
-## Sales by Category
-
-```
-GET /analytics/sales-by-category
-```
-
-## Monthly Sales
-
-```
-GET /analytics/monthly-sales
-```
-
-## Top Customers
-
-```
-GET /analytics/top-customers
-```
-
-## AI Assistant
-
-```
-POST /ask
-```
-
-Example Request
+Example Request:
 
 ```json
 {
@@ -208,10 +164,9 @@ Example Request
 
 # 📷 Screenshots
 
-> Add screenshots of your dashboard here.
+Add screenshots of:
 
-Suggested screenshots:
-- Dashboard Overview
+- Dashboard
 - KPI Cards
 - Sales by Region
 - Monthly Sales Trend
@@ -221,27 +176,14 @@ Suggested screenshots:
 
 ---
 
-# 🎯 Future Improvements
-
-- AI-generated chart recommendations
-- Predictive sales forecasting
-- Customer segmentation
-- Export reports to PDF/Excel
-- Role-based authentication
-- Cloud deployment
-
----
-
 # 👨‍💻 Author
 
 **Naveen Thodendula**
 
 GitHub: https://github.com/naveenthodendula
 
-LinkedIn: (https://www.linkedin.com/in/naveen-thodendula-9797b230b/)
+LinkedIn: https://www.linkedin.com/in/naveen-thodendula-9797b230b/
 
 ---
-
-## ⭐ Support
 
 If you found this project useful, consider giving it a ⭐ on GitHub.
