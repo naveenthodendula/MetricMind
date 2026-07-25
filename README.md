@@ -164,9 +164,10 @@ Example Request:
 
 # 📷 Screenshots
 
-<img width="1902" height="703" alt="chrome_6doGJZFw3l" src="https://github.com/user-attachments/assets/59c219ef-c6d7-43f3-a06b-13bdc019b11d" />
-<img width="1894" height="974" alt="Ap5pJ39Q7u" src="https://github.com/user-attachments/assets/0ad283f8-720c-44b2-9454-374c543c9651" />
-<img width="1885" height="808" alt="2ttqXNJCDg" src="https://github.com/user-attachments/assets/19c94776-bcc1-418f-bd78-f8809a5953dd" />
+<img width="1902" height="703" alt="chrome_6doGJZFw3l" src="https://github.com/user-attachments/assets/b69ddfa0-6026-48a6-ab87-0f2d40cea63f" />
+<img width="1885" height="808" alt="2ttqXNJCDg" src="https://github.com/user-attachments/assets/c9898cb4-0086-45a4-852d-5ac444a32ebf" />
+<img width="1894" height="974" alt="Ap5pJ39Q7u" src="https://github.com/user-attachments/assets/1009fba8-047e-4144-8873-ab744d2983e6" />
+
 
 ---
 
