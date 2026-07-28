@@ -7,146 +7,189 @@ from app.services.analytics_service import (
     get_total_profit,
     get_total_orders,
     get_average_sales,
+    get_top_customer,
+    get_best_region,
+    get_best_category,
+    get_best_month,
     get_sales_by_region,
     get_sales_by_category,
-    get_monthly_sales,
-    get_top_customers,
 )
+
+from app.semantic.metrics import get_metric_definition
+
+
+def create_response(
+    intent: str,
+    metric_key: str,
+    value,
+    explanation: str
+):
+    """
+    Creates a governed AI response using the semantic
+    definition of the requested business metric.
+    """
+
+    metric_definition = get_metric_definition(metric_key)
+
+    return {
+        "intent": intent,
+        "metric": metric_definition["name"],
+        "value": value,
+        "explanation": explanation,
+        "semantic_definition": metric_definition,
+        "timestamp": datetime.now().isoformat()
+    }
 
 
 def process_question(question: str, db):
 
     intent = detect_intent(question)
 
-    # -----------------------------------------
+    # ------------------------------------
     # Total Sales
-    # -----------------------------------------
+    # ------------------------------------
     if intent == "TOTAL_SALES":
 
         sales = get_total_sales(db)
 
-        return {
-            "intent": intent,
-            "metric": "Total Sales",
-            "value": round(sales, 2),
-            "explanation": f"The total sales are ${sales:,.2f}.",
-            "timestamp": datetime.now().isoformat()
-        }
+        return create_response(
+            intent="TOTAL_SALES",
+            metric_key="total_sales",
+            value=round(sales, 2),
+            explanation=f"The total sales are ${sales:,.2f}."
+        )
 
-    # -----------------------------------------
+    # ------------------------------------
     # Total Profit
-    # -----------------------------------------
+    # ------------------------------------
     elif intent == "TOTAL_PROFIT":
 
         profit = get_total_profit(db)
 
-        return {
-            "intent": intent,
-            "metric": "Total Profit",
-            "value": round(profit, 2),
-            "explanation": f"The total profit is ${profit:,.2f}.",
-            "timestamp": datetime.now().isoformat()
-        }
+        return create_response(
+            intent="TOTAL_PROFIT",
+            metric_key="total_profit",
+            value=round(profit, 2),
+            explanation=f"The total profit is ${profit:,.2f}."
+        )
 
-    # -----------------------------------------
+    # ------------------------------------
     # Total Orders
-    # -----------------------------------------
+    # ------------------------------------
     elif intent == "TOTAL_ORDERS":
 
         orders = get_total_orders(db)
 
-        return {
-            "intent": intent,
-            "metric": "Total Orders",
-            "value": orders,
-            "explanation": f"There are {orders} total orders.",
-            "timestamp": datetime.now().isoformat()
-        }
+        return create_response(
+            intent="TOTAL_ORDERS",
+            metric_key="total_orders",
+            value=orders,
+            explanation=f"There are {orders:,} total orders."
+        )
 
-    # -----------------------------------------
+    # ------------------------------------
     # Average Sales
-    # -----------------------------------------
+    # ------------------------------------
     elif intent == "AVERAGE_SALES":
 
-        avg = get_average_sales(db)
+        average_sales = get_average_sales(db)
 
-        return {
-            "intent": intent,
-            "metric": "Average Sales",
-            "value": round(avg, 2),
-            "explanation": f"The average sales amount is ${avg:,.2f}.",
-            "timestamp": datetime.now().isoformat()
-        }
+        return create_response(
+            intent="AVERAGE_SALES",
+            metric_key="average_sales",
+            value=round(average_sales, 2),
+            explanation=f"The average sales value is ${average_sales:,.2f}."
+        )
 
-    # -----------------------------------------
+    # ------------------------------------
     # Top Customer
-    # -----------------------------------------
+    # ------------------------------------
     elif intent == "TOP_CUSTOMER":
 
-        customer = get_top_customers(db)[0]
+        customer = get_top_customer(db)
 
-        return {
-            "intent": intent,
-            "metric": "Top Customer",
-            "value": customer.Customer,
-            "explanation": f"{customer.Customer} is the top customer with total sales of ${customer.Sales:,.2f}.",
-            "timestamp": datetime.now().isoformat()
-        }
+        return create_response(
+            intent="TOP_CUSTOMER",
+            metric_key="top_customer",
+            value={
+    "customer": customer.Customer_Name,
+    "sales": round(customer.Sales, 2)
+},
+explanation=(
+    f"{customer.Customer_Name} is the top customer "
+    f"with total sales of ${customer.Sales:,.2f}."
+)
+        )
 
-    # -----------------------------------------
+    # ------------------------------------
     # Highest Sales Region
-    # -----------------------------------------
+    # ------------------------------------
     elif intent == "TOP_REGION":
 
-        regions = get_sales_by_region(db)
+        region = get_best_region(db)
 
-        top = max(regions, key=lambda x: x.Sales)
+        return create_response(
+            intent="TOP_REGION",
+            metric_key="top_region",
+            value={
+                "region": region.Region,
+                "sales": round(region.Sales, 2)
+            },
+            explanation=(
+                f"{region.Region} is the highest-sales region "
+                f"with total sales of ${region.Sales:,.2f}."
+            )
+        )
 
-        return {
-            "intent": intent,
-            "metric": "Highest Sales Region",
-            "value": top.Region,
-            "explanation": f"{top.Region} generated the highest sales (${top.Sales:,.2f}).",
-            "timestamp": datetime.now().isoformat()
-        }
-
-    # -----------------------------------------
+    # ------------------------------------
     # Highest Sales Category
-    # -----------------------------------------
+    # ------------------------------------
     elif intent == "TOP_CATEGORY":
 
-        categories = get_sales_by_category(db)
+        category = get_best_category(db)
 
-        top = max(categories, key=lambda x: x.Sales)
-
-        return {
-            "intent": intent,
-            "metric": "Highest Sales Category",
-            "value": top.Category,
-            "explanation": f"{top.Category} is the best performing category with sales of ${top.Sales:,.2f}.",
-            "timestamp": datetime.now().isoformat()
-        }
-
-    # -----------------------------------------
+        return create_response(
+            intent="TOP_CATEGORY",
+            metric_key="top_category",
+            value={
+                "category": category.Category,
+                "sales": round(category.Sales, 2)
+            },
+            explanation=(
+                f"{category.Category} is the highest-sales category "
+                f"with total sales of ${category.Sales:,.2f}."
+            )
+        )
+    # ------------------------------------
     # Best Sales Month
-    # -----------------------------------------
+    # ------------------------------------
     elif intent == "BEST_MONTH":
 
-        months = get_monthly_sales(db)
+        month = get_best_month(db)
 
-        top = max(months, key=lambda x: x["Sales"])
+        months = [
+            "January", "February", "March", "April",
+            "May", "June", "July", "August",
+            "September", "October", "November", "December"
+        ]
 
-        return {
-            "intent": intent,
-            "metric": "Best Sales Month",
-            "value": top["Month"],
-            "explanation": f"{top['Month']} recorded the highest sales (${top['Sales']:,.2f}).",
-            "timestamp": datetime.now().isoformat()
-        }
+        month_name = months[month.Month - 1]
 
-    # -----------------------------------------
+        return create_response(
+            intent="BEST_MONTH",
+            metric_key="best_month",
+            value={
+                "month": month_name,
+                "sales": round(month.Sales, 2)
+            },
+            explanation=(
+                f"{month_name} is the best sales month "
+                f"with total sales of ${month.Sales:,.2f}."
+            )
+        )
+    # ------------------------------------
     # Sales by Region
-    # -----------------------------------------
+    # ------------------------------------
     elif intent == "SALES_BY_REGION":
 
         return {
@@ -155,9 +198,9 @@ def process_question(question: str, db):
             "timestamp": datetime.now().isoformat()
         }
 
-    # -----------------------------------------
+    # ------------------------------------
     # Sales by Category
-    # -----------------------------------------
+    # ------------------------------------
     elif intent == "SALES_BY_CATEGORY":
 
         return {
@@ -166,24 +209,30 @@ def process_question(question: str, db):
             "timestamp": datetime.now().isoformat()
         }
 
-    # -----------------------------------------
-    # Blocked Queries
-    # -----------------------------------------
+    # ------------------------------------
+    # Blocked Requests
+    # ------------------------------------
     elif intent == "BLOCKED":
 
         return {
             "status": "Blocked",
-            "message": "Only business analytics questions are allowed. SQL or database modification requests are prohibited.",
+            "message": (
+                "Only business analytics questions are allowed. "
+                "SQL or database modification requests are prohibited."
+            ),
             "timestamp": datetime.now().isoformat()
         }
 
-    # -----------------------------------------
-    # Unknown
-    # -----------------------------------------
+    # ------------------------------------
+    # Unknown Questions
+    # ------------------------------------
     else:
 
         return {
             "intent": "UNKNOWN",
-            "message": "Sorry, I can only answer business analytics questions.",
+            "message": (
+                "Sorry, I can only answer supported "
+                "business analytics questions."
+            ),
             "timestamp": datetime.now().isoformat()
         }
