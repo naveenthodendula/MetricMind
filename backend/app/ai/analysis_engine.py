@@ -100,6 +100,9 @@ def analyze_business_performance(db: Session):
         "top_region": top_region,
 
         "top_category": top_category,
+        "regional_performance": regions,
+
+"category_performance": categories,
 
         "summary": (
             f"The strongest sales region is {top_region['region']} "

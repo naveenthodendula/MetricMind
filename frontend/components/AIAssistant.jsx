@@ -3,6 +3,15 @@
 import { useState } from "react";
 import axios from "axios";
 import { Bot, BarChart3, TrendingUp, MapPin, Package } from "lucide-react";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
 
 const API = "http://127.0.0.1:8000";
 
@@ -354,6 +363,118 @@ export default function AIAssistant() {
   </div>
 
 </div>
+{/* Dynamic Performance Charts */}
+
+{answer.analysis?.regional_performance && (
+
+  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    {/* Sales by Region */}
+
+    <div className="bg-white border rounded-xl p-5">
+
+      <h4 className="font-bold text-gray-900 text-lg mb-5">
+
+        Sales by Region
+
+      </h4>
+
+      <div className="h-72">
+
+        <ResponsiveContainer width="100%" height="100%">
+
+          <BarChart
+            data={answer.analysis.regional_performance}
+          >
+
+            <CartesianGrid strokeDasharray="3 3" />
+
+            <XAxis dataKey="region" />
+
+            <YAxis />
+
+            <Tooltip
+              formatter={(value) =>
+                `$${Number(value).toLocaleString(
+                  "en-US",
+                  {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  }
+                )}`
+              }
+            />
+
+            <Bar
+              dataKey="sales"
+              name="Sales"
+              fill="#2563eb"
+              radius={[6, 6, 0, 0]}
+            />
+
+          </BarChart>
+
+        </ResponsiveContainer>
+
+      </div>
+
+    </div>
+
+
+    {/* Sales by Category */}
+
+    <div className="bg-white border rounded-xl p-5">
+
+      <h4 className="font-bold text-gray-900 text-lg mb-5">
+
+        Sales by Category
+
+      </h4>
+
+      <div className="h-72">
+
+        <ResponsiveContainer width="100%" height="100%">
+
+          <BarChart
+            data={answer.analysis.category_performance}
+          >
+
+            <CartesianGrid strokeDasharray="3 3" />
+
+            <XAxis dataKey="category" />
+
+            <YAxis />
+
+            <Tooltip
+              formatter={(value) =>
+                `$${Number(value).toLocaleString(
+                  "en-US",
+                  {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  }
+                )}`
+              }
+            />
+
+            <Bar
+              dataKey="sales"
+              name="Sales"
+              fill="#9333ea"
+              radius={[6, 6, 0, 0]}
+            />
+
+          </BarChart>
+
+        </ResponsiveContainer>
+
+      </div>
+
+    </div>
+
+  </div>
+
+)}
 
           {/* AI Summary */}
 
