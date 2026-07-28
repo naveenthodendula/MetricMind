@@ -19,9 +19,11 @@ export default function AIAssistant() {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [showProcess, setShowProcess] = useState(false);
 
   async function askAI() {
     if (!question.trim()) return;
+    setShowProcess(false);
 
     setLoading(true);
     setAnswer(null);
@@ -518,6 +520,70 @@ export default function AIAssistant() {
               </div>
             </div>
           )}
+          {/* View Analysis Process */}
+
+{answer.analysis?.steps && (
+
+  <div className="mt-6">
+
+    <button
+      onClick={() => setShowProcess(!showProcess)}
+      className="border border-blue-600 text-blue-600 px-5 py-2 rounded-lg hover:bg-blue-50 transition"
+    >
+
+      {showProcess
+        ? "Hide Analysis Process"
+        : "View Analysis Process"}
+
+    </button>
+
+
+    {showProcess && (
+
+      <div className="mt-4 bg-white border rounded-xl p-5">
+
+        <h4 className="font-bold text-gray-900 mb-4">
+
+          Governed Analysis Process
+
+        </h4>
+
+
+        <div className="space-y-4">
+
+          {answer.analysis.steps.map((item) => (
+
+            <div
+              key={item.step}
+              className="flex items-start gap-4"
+            >
+
+              <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
+
+                {item.step}
+
+              </div>
+
+
+              <p className="text-gray-700 pt-1">
+
+                {item.action}
+
+              </p>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </div>
+
+    )}
+
+  </div>
+
+)}
 
           {/* Timestamp */}
 
