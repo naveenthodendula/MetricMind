@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from app.ai.langchain_agent import detect_intent
+from app.ai.analysis_engine import analyze_business_performance
 
 from app.services.analytics_service import (
     get_total_sales,
@@ -46,9 +47,22 @@ def process_question(question: str, db):
     intent = detect_intent(question)
 
     # ------------------------------------
+    # Business Performance Analysis
+    # ------------------------------------
+    if intent == "BUSINESS_ANALYSIS":
+
+        analysis = analyze_business_performance(db)
+
+        return {
+            "intent": "BUSINESS_ANALYSIS",
+            "analysis": analysis,
+            "timestamp": datetime.now().isoformat()
+        }
+
+    # ------------------------------------
     # Total Sales
     # ------------------------------------
-    if intent == "TOTAL_SALES":
+    elif intent == "TOTAL_SALES":
 
         sales = get_total_sales(db)
 
@@ -112,13 +126,13 @@ def process_question(question: str, db):
             intent="TOP_CUSTOMER",
             metric_key="top_customer",
             value={
-    "customer": customer.Customer_Name,
-    "sales": round(customer.Sales, 2)
-},
-explanation=(
-    f"{customer.Customer_Name} is the top customer "
-    f"with total sales of ${customer.Sales:,.2f}."
-)
+                "customer": customer.Customer_Name,
+                "sales": round(customer.Sales, 2)
+            },
+            explanation=(
+                f"{customer.Customer_Name} is the top customer "
+                f"with total sales of ${customer.Sales:,.2f}."
+            )
         )
 
     # ------------------------------------
@@ -160,6 +174,7 @@ explanation=(
                 f"with total sales of ${category.Sales:,.2f}."
             )
         )
+
     # ------------------------------------
     # Best Sales Month
     # ------------------------------------
@@ -187,6 +202,7 @@ explanation=(
                 f"with total sales of ${month.Sales:,.2f}."
             )
         )
+
     # ------------------------------------
     # Sales by Region
     # ------------------------------------

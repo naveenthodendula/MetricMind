@@ -2,117 +2,302 @@
 
 import { useState } from "react";
 import axios from "axios";
-import { Bot } from "lucide-react";
+import { Bot, BarChart3, TrendingUp, MapPin, Package } from "lucide-react";
 
 const API = "http://127.0.0.1:8000";
 
 export default function AIAssistant() {
-
   const [question, setQuestion] = useState("");
-
   const [answer, setAnswer] = useState(null);
-
   const [loading, setLoading] = useState(false);
 
   async function askAI() {
-
     if (!question.trim()) return;
 
     setLoading(true);
+    setAnswer(null);
 
     try {
-
       const res = await axios.post(`${API}/ask`, {
         question,
       });
 
       setAnswer(res.data);
-
     } catch (err) {
-
       console.error(err);
 
       setAnswer({
         explanation: "Unable to connect to AI.",
       });
-
     }
 
     setLoading(false);
   }
 
-  return (
+  function handleKeyDown(e) {
+    if (e.key === "Enter") {
+      askAI();
+    }
+  }
 
+  return (
     <div className="bg-white rounded-2xl shadow-lg p-8">
+      {/* Heading */}
 
       <div className="flex items-center gap-3 mb-6">
+        <Bot className="text-blue-600" size={32} />
 
-        <Bot
-          className="text-blue-600"
-          size={32}
-        />
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900">
+            AI Business Assistant
+          </h2>
 
-        <h2 className="text-2xl font-bold">
-          AI Business Assistant
-        </h2>
-
+          <p className="text-sm text-gray-500">
+            Ask questions and explore governed business insights
+          </p>
+        </div>
       </div>
 
-      <input
-        type="text"
-        placeholder="Ask anything about your business..."
-        value={question}
-        onChange={(e) => setQuestion(e.target.value)}
-        className="w-full border rounded-xl p-4"
-      />
+      {/* Question Input */}
 
-      <button
-        onClick={askAI}
-        className="mt-4 bg-blue-600 text-white px-8 py-3 rounded-xl hover:bg-blue-700 transition"
-      >
-        Ask AI
-      </button>
+      <div className="flex flex-col sm:flex-row gap-3">
+        <input
+          type="text"
+          placeholder="Ask anything about your business..."
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          onKeyDown={handleKeyDown}
+          className="flex-1 border border-gray-300 rounded-xl p-4 text-gray-800 outline-none focus:ring-2 focus:ring-blue-500"
+        />
+
+        <button
+          onClick={askAI}
+          disabled={loading}
+          className="bg-blue-600 text-white px-8 py-3 rounded-xl hover:bg-blue-700 transition disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          {loading ? "Thinking..." : "Ask AI"}
+        </button>
+      </div>
+
+      {/* Loading */}
 
       {loading && (
-
-        <p className="mt-6 text-blue-600">
-          Thinking...
-        </p>
-
+        <div className="mt-6 bg-blue-50 rounded-xl p-5">
+          <p className="text-blue-600 font-medium">
+            MetricMind is analyzing your business data...
+          </p>
+        </div>
       )}
 
-      {answer && (
+      {/* Normal AI Responses */}
 
+      {answer && answer.intent !== "BUSINESS_ANALYSIS" && (
         <div className="mt-6 bg-slate-100 rounded-xl p-5">
-
           {answer.metric && (
-
             <h3 className="font-bold text-blue-600 text-xl mb-2">
               {answer.metric}
             </h3>
-
           )}
 
           <p className="text-gray-700">
-
             {answer.explanation || answer.message}
-
           </p>
 
           {answer.timestamp && (
-
             <p className="mt-3 text-sm text-gray-500">
-
               {new Date(answer.timestamp).toLocaleString()}
-
             </p>
-
           )}
-
         </div>
-
       )}
 
+      {/* Business Performance Analysis */}
+
+      {answer && answer.intent === "BUSINESS_ANALYSIS" && (
+        <div className="mt-6 space-y-5">
+          {/* Analysis Heading */}
+
+          <div className="bg-blue-50 border border-blue-100 rounded-xl p-5">
+            <div className="flex items-center gap-3">
+              <BarChart3 className="text-blue-600" size={28} />
+
+              <div>
+                <h3 className="text-xl font-bold text-gray-900">
+                  Business Performance Analysis
+                </h3>
+
+                <p className="text-sm text-gray-600">
+                  Governed multi-step business drilldown
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Overall KPIs */}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-green-50 border border-green-100 rounded-xl p-5">
+              <p className="text-sm font-medium text-gray-500">
+                Total Sales
+              </p>
+
+              <p className="mt-2 text-2xl font-bold text-green-700">
+                $
+                {answer.analysis?.overall_metrics?.total_sales?.toLocaleString(
+                  "en-US",
+                  {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  }
+                )}
+              </p>
+            </div>
+
+            <div className="bg-purple-50 border border-purple-100 rounded-xl p-5">
+              <p className="text-sm font-medium text-gray-500">
+                Total Profit
+              </p>
+
+              <p className="mt-2 text-2xl font-bold text-purple-700">
+                $
+                {answer.analysis?.overall_metrics?.total_profit?.toLocaleString(
+                  "en-US",
+                  {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  }
+                )}
+              </p>
+            </div>
+          </div>
+
+          {/* Strongest Region and Category */}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-white border rounded-xl p-5">
+              <div className="flex items-center gap-2 mb-3">
+                <MapPin className="text-blue-600" size={22} />
+
+                <h4 className="font-bold text-gray-900">
+                  Strongest Region
+                </h4>
+              </div>
+
+              <p className="text-xl font-bold text-blue-600">
+                {answer.analysis?.top_region?.region}
+              </p>
+
+              <p className="mt-2 text-gray-600">
+                Sales:{" "}
+                <span className="font-semibold">
+                  $
+                  {answer.analysis?.top_region?.sales?.toLocaleString(
+                    "en-US",
+                    {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    }
+                  )}
+                </span>
+              </p>
+
+              <p className="text-gray-600">
+                Profit:{" "}
+                <span className="font-semibold">
+                  $
+                  {answer.analysis?.top_region?.profit?.toLocaleString(
+                    "en-US",
+                    {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    }
+                  )}
+                </span>
+              </p>
+            </div>
+
+            <div className="bg-white border rounded-xl p-5">
+              <div className="flex items-center gap-2 mb-3">
+                <Package className="text-purple-600" size={22} />
+
+                <h4 className="font-bold text-gray-900">
+                  Strongest Category
+                </h4>
+              </div>
+
+              <p className="text-xl font-bold text-purple-600">
+                {answer.analysis?.top_category?.category}
+              </p>
+
+              <p className="mt-2 text-gray-600">
+                Sales:{" "}
+                <span className="font-semibold">
+                  $
+                  {answer.analysis?.top_category?.sales?.toLocaleString(
+                    "en-US",
+                    {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    }
+                  )}
+                </span>
+              </p>
+            </div>
+          </div>
+
+          {/* AI Summary */}
+
+          <div className="bg-slate-100 rounded-xl p-5">
+            <div className="flex items-center gap-2 mb-2">
+              <TrendingUp className="text-blue-600" size={22} />
+
+              <h4 className="font-bold text-gray-900">
+                Business Insight
+              </h4>
+            </div>
+
+            <p className="text-gray-700 leading-relaxed">
+              {answer.analysis?.summary}
+            </p>
+          </div>
+
+          {/* Analysis Steps */}
+
+          {answer.analysis?.steps && (
+            <div className="border rounded-xl p-5">
+              <h4 className="font-bold text-gray-900 mb-4">
+                Analysis Process
+              </h4>
+
+              <div className="space-y-3">
+                {answer.analysis.steps.map((item) => (
+                  <div
+                    key={item.step}
+                    className="flex items-start gap-3"
+                  >
+                    <span className="flex items-center justify-center min-w-7 h-7 bg-blue-600 text-white text-sm font-bold rounded-full">
+                      {item.step}
+                    </span>
+
+                    <p className="text-gray-700 pt-1">
+                      {item.action}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Timestamp */}
+
+          {answer.timestamp && (
+            <p className="text-sm text-gray-500">
+              Analysis generated:{" "}
+              {new Date(answer.timestamp).toLocaleString()}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 }
