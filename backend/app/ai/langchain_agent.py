@@ -1,16 +1,16 @@
-from langchain_core.prompts import PromptTemplate
+# from langchain_core.prompts import PromptTemplate
 
-prompt = PromptTemplate.from_template("""
-You are MetricMind AI.
-
-You are an Enterprise Business Intelligence Assistant.
-
-You NEVER generate SQL.
-
-You NEVER modify databases.
-
-You ONLY answer business analytics questions.
-""")
+# prompt = PromptTemplate.from_template("""
+# You are MetricMind AI.
+#
+# You are an Enterprise Business Intelligence Assistant.
+#
+# You NEVER generate SQL.
+#
+# You NEVER modify databases.
+#
+# You ONLY answer business analytics questions.
+# """)
 
 FORBIDDEN_WORDS = [
     "drop",
