@@ -244,6 +244,116 @@ export default function AIAssistant() {
               </p>
             </div>
           </div>
+          {/* Business Performance Chart */}
+
+<div className="bg-white border rounded-xl p-5">
+
+  <h4 className="font-bold text-gray-900 mb-5">
+    Sales Performance Comparison
+  </h4>
+
+  <div className="space-y-5">
+
+   {/* Strongest Region */}
+
+<div>
+
+  <div className="flex justify-between mb-2">
+
+    <span className="font-medium text-gray-700">
+
+      {answer.analysis?.top_region?.region} Region
+
+    </span>
+
+    <span className="font-semibold text-blue-600">
+
+      $
+      {answer.analysis?.top_region?.sales?.toLocaleString(
+        "en-US",
+        {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }
+      )}
+
+    </span>
+
+  </div>
+
+  <div className="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+
+    <div
+      className="bg-blue-600 h-4 rounded-full"
+      style={{
+        width: `${
+          (
+            answer.analysis?.top_region?.sales /
+            Math.max(
+              answer.analysis?.top_region?.sales || 0,
+              answer.analysis?.top_category?.sales || 0
+            )
+          ) * 100
+        }%`,
+      }}
+    />
+
+  </div>
+
+</div>
+
+
+{/* Strongest Category */}
+
+<div>
+
+  <div className="flex justify-between mb-2">
+
+    <span className="font-medium text-gray-700">
+
+      {answer.analysis?.top_category?.category} Category
+
+    </span>
+
+    <span className="font-semibold text-purple-600">
+
+      $
+      {answer.analysis?.top_category?.sales?.toLocaleString(
+        "en-US",
+        {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }
+      )}
+
+    </span>
+
+  </div>
+
+  <div className="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+
+    <div
+      className="bg-purple-600 h-4 rounded-full"
+      style={{
+        width: `${
+          (
+            answer.analysis?.top_category?.sales /
+            Math.max(
+              answer.analysis?.top_region?.sales || 0,
+              answer.analysis?.top_category?.sales || 0
+            )
+          ) * 100
+        }%`,
+      }}
+    />
+
+  </div>
+
+</div>
+
+  </div>
+
+</div>
 
           {/* AI Summary */}
 
