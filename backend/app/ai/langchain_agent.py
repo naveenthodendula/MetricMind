@@ -1,3 +1,6 @@
+# LangChain import is intentionally disabled.
+# MetricMind currently uses a lightweight rule-based intent detector.
+
 # from langchain_core.prompts import PromptTemplate
 
 # prompt = PromptTemplate.from_template("""
@@ -11,6 +14,11 @@
 #
 # You ONLY answer business analytics questions.
 # """)
+
+
+# ------------------------------------
+# Forbidden database / SQL operations
+# ------------------------------------
 
 FORBIDDEN_WORDS = [
     "drop",
@@ -27,6 +35,10 @@ FORBIDDEN_WORDS = [
 ]
 
 
+# ------------------------------------
+# Intent Detection
+# ------------------------------------
+
 def detect_intent(question: str):
 
     q = question.lower().strip()
@@ -34,13 +46,28 @@ def detect_intent(question: str):
     # ------------------------------------
     # Guardrails
     # ------------------------------------
+
     for word in FORBIDDEN_WORDS:
         if word in q:
             return "BLOCKED"
 
     # ------------------------------------
+    # Business Performance Analysis
+    # ------------------------------------
+
+    if (
+        "analyze business performance" in q
+        or "analyze performance" in q
+        or "business performance analysis" in q
+        or "give me a business analysis" in q
+        or "analyze the business" in q
+    ):
+        return "BUSINESS_ANALYSIS"
+
+    # ------------------------------------
     # Top Customer
     # ------------------------------------
+
     if (
         "top customer" in q
         or "best customer" in q
@@ -53,6 +80,7 @@ def detect_intent(question: str):
     # ------------------------------------
     # Highest Sales Region
     # ------------------------------------
+
     if (
         "highest sales region" in q
         or "top region" in q
@@ -65,6 +93,7 @@ def detect_intent(question: str):
     # ------------------------------------
     # Highest Sales Category
     # ------------------------------------
+
     if (
         "highest sales category" in q
         or "top category" in q
@@ -76,6 +105,7 @@ def detect_intent(question: str):
     # ------------------------------------
     # Best Month
     # ------------------------------------
+
     if (
         "best month" in q
         or "highest sales month" in q
@@ -87,6 +117,7 @@ def detect_intent(question: str):
     # ------------------------------------
     # Average Sales
     # ------------------------------------
+
     if (
         "average sales" in q
         or "avg sales" in q
@@ -97,6 +128,7 @@ def detect_intent(question: str):
     # ------------------------------------
     # Total Sales
     # ------------------------------------
+
     if (
         "total sales" in q
         or "sales" in q
@@ -107,12 +139,14 @@ def detect_intent(question: str):
     # ------------------------------------
     # Total Profit
     # ------------------------------------
+
     if "profit" in q:
         return "TOTAL_PROFIT"
 
     # ------------------------------------
     # Total Orders
     # ------------------------------------
+
     if (
         "orders" in q
         or "order count" in q
@@ -123,13 +157,19 @@ def detect_intent(question: str):
     # ------------------------------------
     # Sales by Region
     # ------------------------------------
+
     if "sales by region" in q:
         return "SALES_BY_REGION"
 
     # ------------------------------------
     # Sales by Category
     # ------------------------------------
+
     if "sales by category" in q:
         return "SALES_BY_CATEGORY"
+
+    # ------------------------------------
+    # Unknown Question
+    # ------------------------------------
 
     return "UNKNOWN"
