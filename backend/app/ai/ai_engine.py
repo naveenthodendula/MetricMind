@@ -54,10 +54,22 @@ def process_question(question: str, db):
         analysis = analyze_business_performance(db)
 
         return {
-            "intent": "BUSINESS_ANALYSIS",
-            "analysis": analysis,
-            "timestamp": datetime.now().isoformat()
-        }
+    "intent": "BUSINESS_ANALYSIS",
+
+    "analysis": analysis,
+
+    "api_call": {
+        "endpoint": "POST /ask",
+        "service": "MetricMind Analytics Engine",
+        "query_type": "Governed Business Analysis",
+        "database": "MySQL",
+        "semantic_layer": "MetricMind Semantic Metrics",
+        "sql_generated": False,
+        "status": "Success"
+    },
+
+    "timestamp": datetime.now().isoformat()
+}
 
     # ------------------------------------
     # Total Sales

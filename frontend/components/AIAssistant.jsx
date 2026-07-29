@@ -584,6 +584,54 @@ export default function AIAssistant() {
   </div>
 
 )}
+{/* View API Call */}
+
+{answer.api_call && (
+
+  <details className="mt-6 bg-white border rounded-xl p-5">
+
+    <summary className="cursor-pointer font-bold text-blue-600">
+
+      View API Call
+
+    </summary>
+
+    <div className="mt-4 space-y-3 text-sm">
+
+      <div>
+        <strong>Endpoint:</strong> {answer.api_call.endpoint}
+      </div>
+
+      <div>
+        <strong>Service:</strong> {answer.api_call.service}
+      </div>
+
+      <div>
+        <strong>Query Type:</strong> {answer.api_call.query_type}
+      </div>
+
+      <div>
+        <strong>Database:</strong> {answer.api_call.database}
+      </div>
+
+      <div>
+        <strong>Semantic Layer:</strong> {answer.api_call.semantic_layer}
+      </div>
+
+      <div>
+        <strong>SQL Generated:</strong>{" "}
+        {answer.api_call.sql_generated ? "Yes" : "No"}
+      </div>
+
+      <div>
+        <strong>Status:</strong> {answer.api_call.status}
+      </div>
+
+    </div>
+
+  </details>
+
+)}
 
           {/* Timestamp */}
 
