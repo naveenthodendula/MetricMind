@@ -1,3 +1,4 @@
+from app.semantic.metrics import get_metric_definition
 from sqlalchemy.orm import Session
 
 from app.services.analytics_service import (
@@ -9,12 +10,21 @@ from app.services.analytics_service import (
 
 
 def analyze_business_performance(db: Session):
+    # -----------------------------------
+# Retrieve governed metric definitions
+# -----------------------------------
+    sales_metric = get_metric_definition("total_sales")
+    profit_metric = get_metric_definition("total_profit")
+    
+    
     """
     Performs a governed multi-step business analysis.
 
     The analysis uses only approved analytics-service functions.
     It does not generate or execute AI-created SQL.
     """
+    
+    
 
     # -----------------------------------
     # Step 1: Retrieve overall KPIs
@@ -75,9 +85,9 @@ def analyze_business_performance(db: Session):
 
         "steps": [
             {
-                "step": 1,
-                "action": "Retrieved approved overall business KPIs."
-            },
+    "step": 1,
+    "action": "Retrieved governed metric definitions from the Semantic Layer."
+},
             {
                 "step": 2,
                 "action": "Analyzed sales and profit by region."
@@ -96,6 +106,10 @@ def analyze_business_performance(db: Session):
             "total_sales": round(float(total_sales), 2),
             "total_profit": round(float(total_profit), 2)
         },
+        "semantic_metrics": {
+    "total_sales": sales_metric,
+    "total_profit": profit_metric
+},
 
         "top_region": top_region,
 

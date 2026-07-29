@@ -20,6 +20,7 @@ export default function AIAssistant() {
   const [answer, setAnswer] = useState(null);
   const [loading, setLoading] = useState(false);
   const [showProcess, setShowProcess] = useState(false);
+  const [showSemantic, setShowSemantic] = useState(false);
 
   async function askAI() {
     if (!question.trim()) return;
@@ -632,6 +633,67 @@ export default function AIAssistant() {
   </details>
 
 )}
+{
+showSemantic &&
+answer?.analysis?.semantic_metrics && (
+
+<div className="mt-5 bg-white border rounded-xl p-4">
+
+<h3 className="font-bold text-green-700 mb-4">
+Governed Semantic Metrics
+</h3>
+
+{
+Object.entries(answer.analysis.semantic_metrics).map(
+([key, metric]) => (
+
+<div
+key={key}
+className="mb-5 border-b pb-3 last:border-b-0"
+>
+
+<p>
+<b>Name:</b> {metric.name}
+</p>
+
+<p>
+<b>Description:</b> {metric.description}
+</p>
+
+<p>
+<b>Formula:</b>
+</p>
+
+<pre className="bg-gray-100 rounded p-2 mt-1 overflow-x-auto">
+{metric.formula}
+</pre>
+
+<p className="mt-2">
+<b>Business Definition:</b>
+</p>
+
+<p className="text-gray-700">
+{metric.business_definition}
+</p>
+
+</div>
+
+)
+)
+}
+
+</div>
+
+)
+}
+<button
+    onClick={() => setShowSemantic(!showSemantic)}
+    className="mt-3 ml-3 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition"
+>
+    {showSemantic
+        ? "Hide Semantic Definitions"
+        : "View Semantic Definitions"}
+</button>
 
           {/* Timestamp */}
 
