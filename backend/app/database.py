@@ -1,16 +1,23 @@
+
+import os
+
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.engine import URL
 
-# --------------------------
-# Database Configuration
-# --------------------------
+# Load database credentials from the backend .env file
+load_dotenv()
 
-USERNAME = "root"
-PASSWORD = "naveen@328"
-HOST = "localhost"
-PORT = 3306
-DATABASE = "metricmind"
+# Database Configuration
+USERNAME = os.getenv("DB_USERNAME")
+PASSWORD = os.getenv("DB_PASSWORD")
+HOST = os.getenv("DB_HOST", "localhost")
+PORT = int(os.getenv("DB_PORT", "3306"))
+DATABASE = os.getenv("DB_NAME", "metricmind")
+
+if not USERNAME or not PASSWORD:
+    raise ValueError("Database credentials are missing. Check your .env file.")
 
 connection_url = URL.create(
     drivername="mysql+pymysql",
@@ -29,7 +36,7 @@ SessionLocal = sessionmaker(
     bind=engine
 )
 
-# Dependency
+# Database Dependency
 def get_db():
     db = SessionLocal()
     try:
